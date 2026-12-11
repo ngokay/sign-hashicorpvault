@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/ETC.Authen.Api/ETC.Authen.Api.csproj" />
+  <Project Path="src/ETC.Authen.KeyVault/ETC.Authen.KeyVault.csproj" />
+  <Project Path="src/ETC.Security.DEK1/ETC.Security.DEK1.csproj" />
+  <Project Path="tests/ETC.Authen.PerformanceTests/ETC.Authen.PerformanceTests.csproj" />
+  <Project Path="tests/ETC.Security.DEK1.Tests/ETC.Security.DEK1.Tests.csproj" />
+</Solution>

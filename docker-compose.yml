@@ -1,0 +1,23 @@
+services:
+  signing-service:
+    build: .
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      AzureKeyVault__VaultUri: ${AZURE_KEY_VAULT_URI:-}
+      AzureKeyVault__KeyNamePrefix: ${AZURE_KEY_NAME_PREFIX:-}
+      AzureKeyVault__CertificateNamePrefix: ${AZURE_CERTIFICATE_NAME_PREFIX:-}
+      Vault__Address: ${VAULT_ADDRESS:-}
+      Vault__Token: ${VAULT_TOKEN:-}
+      Vault__MountPath: ${VAULT_MOUNT_PATH:-secret}
+      Vault__SecretPath: ${VAULT_SECRET_PATH:-dek1/config}
+      DEK1__ExpireMinutes: ${DEK1_EXPIRE_MINUTES:-5}
+      DEK1__ClockSkewSeconds: ${DEK1_CLOCK_SKEW_SECONDS:-30}
+      DEK1__MaxBodyBytes: 2097152
+      CertificateValidation__TrustedRootCertificates__0: ${TRUSTED_ROOT_CERTIFICATE_PATH:-}
+      CertificateValidation__IntermediateCertificates__0: ${INTERMEDIATE_CERTIFICATE_PATH:-}
+    ports:
+      - "8080:8080"
+    volumes:
+      - ${CERTIFICATES_DIR:-./certificates}:/app/certificates:ro
+    restart: unless-stopped
+

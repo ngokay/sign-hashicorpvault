@@ -1,0 +1,8 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Azure.Identity" Version="1.17.0" Aliases="AzureIdentity" />
+    <PackageReference Include="Azure.Security.KeyVault.Certificates" Version="4.10.0" />
+    <PackageReference Include="Azure.Security.KeyVault.Keys" Version="4.10.1" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.0" />
+  </ItemGroup>
+</Project>
